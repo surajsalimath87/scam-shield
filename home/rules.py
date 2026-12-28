@@ -180,6 +180,6 @@ def level(signs):
     weights = [s["weight"] for s in signs.values()]
     if not weights:
         return NOTHING
-    if max(weights) >= 3 or sum(weights) >= 4:
+    if max(weights) >= 3 or sum(weights) >= 3:
         return DANGER
     return DOUBT if sum(weights) >= 2 else NOTHING

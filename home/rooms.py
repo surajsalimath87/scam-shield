@@ -21,7 +21,7 @@ MAX_ANSWER = 512 * 1024
 
 
 def knock(url, body=None, timeout=60):
-    request = urllib.request.Request(url, body, {"Content-Type": "application/octet-stream"})
+    request = urllib.request.Request(url, body, {"Content-Type": "application/json"})
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
     with opener.open(request, timeout=timeout) as response:
         return json.loads(response.read(MAX_ANSWER))
@@ -38,19 +38,23 @@ def wait_until_ready(url, seconds):
             time.sleep(0.3)
 
 
-def sprite(*args, timeout=120):
-    """Ask the platform, from inside home, to do something to another Sprite."""
-    done = subprocess.run(["sprite-env", "sprite", *args], capture_output=True, text=True, timeout=timeout)
-    if done.returncode:
-        raise RuntimeError("sprite-env sprite %s: %s" % (args[0], done.stderr.strip()[-300:]))
+def platform(name, action, body=None):
+    """Ask the platform, from inside home, to fork or destroy a Sprite.
+
+    sprite.internal is this Sprite's own bridge to the platform. It allows only
+    what the service grants allow. sprite-env uses the same addresses, but has
+    no fork command yet.
+    """
+    return knock("http://sprite.internal/v1/sprites/%s/control/%s" % (name, action),
+                 json.dumps(body or {}).encode(), timeout=120)
 
 
 @contextmanager
 def forked_room(settings, tell):
     name = "room-" + secrets.token_hex(4)
-    template = settings["room_template"]
     try:
-        sprite("fork", template, "--checkpoint", settings["room_checkpoint"], "--name", name)
+        platform(settings["room_template"], "fork", {
+            "checkpoint_id": settings["room_checkpoint"], "new_sprite_name": name})
         tell("room", "New sealed Sprite %s created from a clean copy" % name)
         url = "http://open--%s.sprite.internal/" % name
         wait_until_ready(url, 60)
@@ -58,7 +62,7 @@ def forked_room(settings, tell):
     finally:
         for attempt in range(3):
             try:
-                sprite("destroy", name, "--yes")
+                platform(name, "destroy")
                 tell("gone", "Sprite %s deleted, with everything in it" % name)
                 break
             except Exception as problem:

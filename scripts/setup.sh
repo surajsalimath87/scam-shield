@@ -3,7 +3,7 @@
 #   SPRITES_TOKEN=... bash scripts/setup.sh room     the sealed template
 #   SPRITES_TOKEN=... bash scripts/setup.sh home     the app (run again to update it)
 # Afterwards add the connectors in the dashboard (see README) and allow them
-# for the name prefix "shield-home" only.
+# for shield-home only, never for shield-room.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 : "${SPRITES_TOKEN:?Set SPRITES_TOKEN}"
@@ -14,12 +14,18 @@ api() { # method path [curl options]
   curl -sS --fail-with-body -X "$method" "$API$path" -H "Authorization: Bearer $SPRITES_TOKEN" \
     -H "Sprites-Api-Version: 2026-12-01" "$@"
 }
-json() { api "$1" "$2" -H "Content-Type: application/json" -d "$3"; echo; }
+json() { api "$1" "$2" -H "Content-Type: application/json" -d "$3" && echo; }
 make_sprite() { api GET "/sprites/$1" >/dev/null 2>&1 || json POST /sprites "{\"name\":\"$1\",\"labels\":[\"$1\"]}"; }
 put() { api PUT "/sprites/$1/fs/write?path=$3" -H "Content-Type: application/octet-stream" --data-binary @"$2" >/dev/null; }
-run() { json POST "/sprites/$1/exec" "$(python3 -c 'import json,sys; print(json.dumps({"command": sys.argv[1], "timeout_ms": 600000}))' "$2")"; }
+run() { # sprite command. Shows the output and fails if the command failed.
+  json POST "/sprites/$1/exec" "$(python3 -c 'import json,sys; print(json.dumps({"command": sys.argv[1], "timeout_ms": 600000}))' "$2")" |
+    python3 -c 'import json,sys
+last = [json.loads(l) for l in sys.stdin if l.strip()][-1]
+print(last.get("stdout", ""), last.get("stderr", ""), sep="", end="")
+sys.exit(0 if last.get("exit_status") == 0 else "command failed: %s" % last.get("error", last.get("exit_status")))'
+}
 grant() { # id service source target why
-  json PUT "/service-grants/$2/$1" "{\"id\":\"$1\",\"service_name\":\"$2\",\"source\":{\"labels_all\":[\"$3\"]},\"target\":{\"labels_all\":[\"$4\"]},\"description\":\"$5\"}"
+  api GET "/service-grants/$2/$1" >/dev/null 2>&1 || json POST /service-grants "{\"id\":\"$1\",\"service_name\":\"$2\",\"source\":{\"labels_all\":[\"$3\"]},\"target\":{\"labels_all\":[\"$4\"]},\"description\":\"$5\"}"
 }
 
 room() {
@@ -35,11 +41,14 @@ room() {
 
 home() {
   make_sprite shield-home
+  # "contest-gemini" is the label our Gemini connector asks for. Never give it to a room.
+  json PUT /sprites/shield-home '{"labels":["shield-home","contest-gemini"]}'
   tar --exclude='__pycache__' -czf /tmp/shield.tgz home phone samples
   put shield-home /tmp/shield.tgz /tmp/shield.tgz
-  run shield-home 'mkdir -p ~/scam-shield && tar -xzf /tmp/shield.tgz -C ~/scam-shield && echo unpacked'
+  run shield-home 'mkdir -p ~/scam-shield && tar -xzf /tmp/shield.tgz -C ~/scam-shield && { [ -f ~/.scam-shield.json ] || echo "{\"room\": \"fork\"}" > ~/.scam-shield.json; }'
   json PUT /sprites/shield-home/services/http '{"endpoint":{"port":8080,"protocol":"http"},"process":{"argv":["/bin/sh","-lc","cd ~/scam-shield && exec python3 -m home.app 8080"]}}'
   json PUT /sprites/shield-home '{"url_settings":{"auth":"public"}}'
+  json POST /sprites/shield-home/services/http/restart '{}'
   # Everything home may do to a room. It holds no Fly.io token.
   grant home-opens-door open shield-home shield-room "Hand a message to a room and read the facts"
   grant home-forks-room sprite.fork shield-home shield-room "Make a room for one message"
