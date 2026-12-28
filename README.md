@@ -61,12 +61,15 @@ On a laptop the "room" is only a separate process, so use the made-up samples an
 ## Put it on Sprites
 
 1. `SPRITES_TOKEN=... bash scripts/setup.sh room`, then `... home`.
-2. In the dashboard add two connectors and allow them for `shield-home` only (by its label), never for the rooms: **Google Gemini** (the AI
-   reader and the voice) and a **Custom API** for Plivo (the calls).
+2. In the dashboard add two connectors, **Google Gemini** (the AI reader and the voice, access label `contest-gemini`) and a
+   **Custom API** for Plivo (the calls, access label `contest-plivo`). Only `shield-home` has these labels. Never give
+   them to a room.
 3. Put the family's settings in `~/.scam-shield.json` on `shield-home`. Every setting is explained in
    [`home/config.py`](home/config.py). The program can only dial numbers in that file.
 4. Record the voice: `python3 -m home.voice`.
-5. Start the calling program in [`phone/`](phone/server.js) as a second public service.
+5. For real calls set `"calls": "phone"`, put `PHONE_GATEWAY`, `PHONE_FROM`, `PUBLIC_URL` and `ALLOWED_NUMBERS` in
+   `~/.scam-shield-phone.env`, and run `setup.sh home` again. It starts the calling program in
+   [`phone/`](phone/server.js) as a second service.
 
 ## Privacy
 
