@@ -50,15 +50,16 @@ def squash(text):
 
 
 def ask_model(text, gateway, model, timeout=40):
-    """Call an OpenAI-style chat API through a Sprites connector. No key here."""
+    """Ask Gemini through a Sprites connector. No key here."""
     menu = "\n".join(f"- {name}: {meaning}" for name, meaning in SIGNS.items())
-    body = {"model": model, "temperature": 0, "max_tokens": 1500,
-            "messages": [{"role": "user", "content": PROMPT % (menu, text[:8000])}]}
+    body = {"contents": [{"role": "user", "parts": [{"text": PROMPT % (menu, text[:8000])}]}],
+            "generationConfig": {"responseMimeType": "application/json"}}
     request = urllib.request.Request(
-        gateway.rstrip("/") + "/chat/completions", json.dumps(body).encode(),
+        "%s/models/%s:generateContent" % (gateway.rstrip("/"), model), json.dumps(body).encode(),
         {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=timeout) as response:
-        return json.load(response)["choices"][0]["message"]["content"] or ""
+        parts = json.load(response)["candidates"][0]["content"]["parts"]
+    return "".join(p.get("text", "") for p in parts if not p.get("thought"))
 
 
 def accept(answer, text):

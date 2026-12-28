@@ -7,10 +7,14 @@ recorded in advance, so a call never waits for speech to be made:
 """
 import base64
 import hashlib
+import io
 import json
 import os
+import struct
 import time
 import urllib.request
+import wave
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import config, rules, words
@@ -36,22 +40,43 @@ def recorded(texts, lang):
     return {t: "/voice/" + path_for(t, lang).name for t in texts if path_for(t, lang).is_file()}
 
 
+def wav(mulaw):
+    """Telephone audio (G.711 mu-law, 8 kHz) as a WAV file that phones and browsers both play."""
+    if len(mulaw) < 2000:
+        raise ValueError("the recording is shorter than a quarter of a second")
+    table = []
+    for byte in range(256):
+        flipped = ~byte & 0xFF
+        size = (((flipped & 0x0F) << 3) + 0x84 << ((flipped >> 4) & 7)) - 0x84
+        table.append(struct.pack("<h", -size if flipped & 0x80 else size))
+    out = io.BytesIO()
+    with wave.open(out, "wb") as sound:
+        sound.setnchannels(1)
+        sound.setsampwidth(2)
+        sound.setframerate(8000)
+        sound.writeframes(b"".join(table[b] for b in mulaw))
+    return out.getvalue()
+
+
 def record(text, lang, settings):
     """Gemini text-to-speech through a Sprites connector. No key here."""
-    body = {"model": settings["voice_model"], "response_format": {
-                "type": "audio", "mime_type": "audio/wav", "sample_rate": 8000},
-            "input": [{"type": "user_input", "content": [{"type": "text", "text": text, "annotations": [
-                {"type": "speech_metadata", "style": STYLE}]}]}],
-            "generation_config": {"speech_config": [{"voice": settings["voice_name"]}]}}
-    request = urllib.request.Request(settings["voice_gateway"].rstrip("/") + "/interactions",
-                                     json.dumps(body).encode(), {"Content-Type": "application/json"})
+    body = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": STYLE}}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "responseFormat": {"audio": {"mimeType": "AUDIO_MULAW", "sampleRate": 8000}},
+                "speechConfig": {"voiceConfig": {"voice": settings["voice_name"]}}}}
+    request = urllib.request.Request(
+        "%s/models/%s:generateContent" % (settings["voice_gateway"].rstrip("/"), settings["voice_model"]),
+        json.dumps(body).encode(), {"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=60) as response:
         answer = json.load(response)
-    clips = [c["data"] for s in answer["steps"] if s["type"] == "model_output"
-             for c in s["content"] if c["type"] == "audio"]
+    sound = answer["candidates"][0]["content"]["parts"][0]["inlineData"]
+    if "mulaw" not in sound["mimeType"] or "rate=8000" not in sound["mimeType"]:
+        raise ValueError("not telephone audio: " + sound["mimeType"])
+    clip = wav(base64.b64decode(sound["data"]))
     FOLDER.mkdir(parents=True, exist_ok=True)
     target = path_for(text, lang)
-    target.with_suffix(".part").write_bytes(base64.b64decode(clips[-1]))
+    target.with_suffix(".part").write_bytes(clip)
     target.with_suffix(".part").rename(target)
 
 
@@ -78,12 +103,17 @@ def main():
     settings = config.load()
     missing = [(t, lang) for t, lang in every_sentence(settings) if not path_for(t, lang).is_file()]
     print("%d sentences to record" % len(missing))
-    for text, lang in missing:
+
+    def one(item):
         try:
-            record(text, lang, settings)
+            record(*item, settings)
         except Exception as problem:
-            print("not recorded (%s): %s" % (problem, text[:50]))
             time.sleep(20)  # most likely a rate limit; run again for the rest
+            return "not recorded (%s): %s" % (problem, item[0][:50])
+
+    with ThreadPoolExecutor(4) as pool:
+        for trouble in filter(None, pool.map(one, missing)):
+            print(trouble)
 
 
 if __name__ == "__main__":

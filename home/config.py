@@ -13,7 +13,7 @@ DEFAULTS = {
     #  "family": {"name": "Ravi", "phone": "+91...", "lang": "en"}}
     # A name can also be spelt per language: {"en": "Ravi", "te": "రవి"}
     "family_key": "",         # the secret part of the family page address
-    "ai_gateway": "",         # e.g. http://sprite.internal/v1/gateway/openrouter/<id>/v1
+    "ai_gateway": "",         # e.g. http://sprite.internal/v1/gateway/gemini/<id>/v1beta
     "ai_model": "",
     "voice_gateway": "",      # e.g. http://sprite.internal/v1/gateway/gemini/<id>/v1beta
     "voice_model": "gemini-3.8-flash-tts",
