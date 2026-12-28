@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scam Shield</title><link rel="stylesheet" href="/static/style.css"><link rel="icon" href="/static/icon-192.png">
+<main>
+<h1>When a strange message arrives, your parents share it here. Then their phone rings.</h1>
+<p>Scam Shield opens the message in a sealed computer that is deleted straight after. Then it calls your parent, in their own language, and explains what it found.</p>
+<div class="langs" role="group" aria-label="Language of the call">
+<button data-lang="hi" aria-pressed="false">हिन्दी</button><button data-lang="te" aria-pressed="false">తెలుగు</button><button data-lang="en" aria-pressed="true">English</button></div>
+<div class="cols"><div>
+<h2>Share something doubtful</h2>
+<div class="samples">
+<button data-sample="wedding"><b>Wedding_Invitation.apk</b><span>A "wedding card" from an unknown number</span></button>
+<button data-sample="refund"><b>refund-qr.png</b><span>Scan to receive your refund</span></button>
+<button data-sample="challan"><b>traffic-challan.pdf</b><span>A traffic fine to pay at once</span></button>
+<button data-sample="arrest"><b>Message from "CBI"</b><span>You are under digital arrest</span></button>
+<button data-sample="power"><b>Photo in Hindi</b><span>Your electricity will be cut tonight</span></button>
+<button data-sample="bank"><b>Photo in Telugu</b><span>Your account will be blocked</span></button>
+<button data-sample="notice"><b>society-notice.pdf</b><span>An ordinary notice, for comparison</span></button>
+</div>
+<p class="soft gap">These samples are made up and harmless. This page never phones anyone.</p>
+<section id="result" hidden aria-live="polite"><h2>What happened</h2><ol class="steps" id="steps"></ol>
+<div id="verdict" class="verdict"></div><ul id="proof"></ul></section>
+<label for="text"><b>Or paste a message</b></label>
+<textarea id="text" maxlength="3000"></textarea>
+<button class="go" id="paste">Check this message</button>
+</div>
+<div class="phone" aria-live="polite"><div class="who" id="who">Lakshmi's phone</div><div class="state" id="state">Waiting</div>
+<div class="lines" id="lines"></div>
+<div class="keys" id="keys" hidden><button data-answer="yes"><b>1</b><span id="yes">Yes</span></button><button data-answer="no"><b>2</b><span id="no">No</span></button></div></div>
+</div></main><script src="/static/try.js"></script></html>

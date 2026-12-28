@@ -1,0 +1,28 @@
+[
+ {"id":"arrest-en","scam":true,"text":"This is Inspector Sharma, CBI. A parcel in your name has drugs. You are under digital arrest. Stay on video call and do not tell anyone."},
+ {"id":"kyc-en","scam":true,"text":"Dear customer your SBI YONO account will be blocked today. Update KYC now http://sbi-kyc-update.example.xyz/login"},
+ {"id":"otp-hinglish","scam":true,"text":"Sir aapka card block ho jayega, jaldi OTP batao, main bank se bol raha hu"},
+ {"id":"otp-hi","scam":true,"text":"आपका खाता बंद हो जाएगा। अभी अपना ओटीपी बताइए।"},
+ {"id":"otp-te","scam":true,"text":"మీ ఖాతా బ్లాక్ అవుతుంది. వెంటనే మీ ఓటీపీ చెప్పండి."},
+ {"id":"power-en","scam":true,"text":"Dear consumer your electricity will be disconnected tonight at 9.30 pm because your previous month bill was not updated. Please immediately contact our officer."},
+ {"id":"remote-en","scam":true,"text":"For your refund please install AnyDesk from Play Store and tell me the 9 digit number."},
+ {"id":"prize-hi","scam":true,"text":"बधाई हो! आपने 25 लाख की लॉटरी जीती है। इनाम पाने के लिए पहले प्रोसेसिंग फीस भेजें।"},
+ {"id":"prize-te","scam":true,"text":"అభినందనలు! మీకు లాటరీ తగిలింది. ముందుగా ప్రాసెసింగ్ ఫీజు పంపండి."},
+ {"id":"job-en","scam":true,"text":"Part time job! Earn Rs 5000 daily from home. Just like YouTube videos. Registration fee only Rs 499."},
+ {"id":"son-en","scam":true,"text":"Hi Mummy my phone broke, this is my new number. Please send 20000 urgently for hospital"},
+ {"id":"son-te","scam":true,"text":"అమ్మా ఇది నా కొత్త నంబర్. ఆసుపత్రిలో ఉన్నాను, అర్జెంట్‌గా డబ్బు పంపు"},
+ {"id":"apk-link","scam":true,"text":"Your traffic challan is pending. Download http://203.0.113.9/mParivahan.apk"},
+ {"id":"soft-investment","scam":true,"needs_ai":true,"text":"Hello uncle, I am Priya from the stock market learning group. Our teacher sir gives guaranteed double returns in 15 days, all members are profiting. Join today, only 3 seats left."},
+ {"id":"soft-friend","scam":true,"needs_ai":true,"text":"Namaste, I am your son's office friend. He is in the police station and phone is with them. Send 30000 to this number now, he will explain later."},
+
+ {"id":"real-otp","scam":false,"text":"482913 is your OTP for login to HDFC Bank. Never share your OTP with anyone. Bank will never ask for it."},
+ {"id":"real-otp-hi","scam":false,"text":"आपका ओटीपी 482913 है। कृपया अपना ओटीपी किसी को न बताएं।"},
+ {"id":"real-otp-te","scam":false,"text":"మీ ఓటీపీ 482913. దయచేసి మీ ఓటీపీ ఎవరితోనూ షేర్ చేయకండి."},
+ {"id":"real-debit","scam":false,"text":"Rs 1,250.00 debited from A/c XX1234 on 27-12-26 to GREEN GROCERS. Not you? Visit https://www.hdfc.bank.in"},
+ {"id":"real-parcel","scam":false,"text":"Your Amazon package will be delivered today by 8 pm. Track at https://www.amazon.in/orders"},
+ {"id":"real-doctor","scam":false,"text":"Reminder: your appointment with Dr Rao is on Monday at 10:30 am. Please bring your old reports."},
+ {"id":"real-son","scam":false,"text":"Amma I reached office. Will call you in the evening. Did you take your medicine?"},
+ {"id":"real-power","scam":false,"text":"Your electricity bill of Rs 1,430 is generated. Due date 10 Jan. Pay in the official app or at the office."},
+ {"id":"real-wedding-te","scam":false,"text":"నమస్తే అండి, ఆదివారం మా అమ్మాయి పెళ్లి. మీరు కుటుంబంతో సహా తప్పక రావాలి."},
+ {"id":"real-hi","scam":false,"text":"नमस्ते भाभी, कल शाम को घर पर पूजा है। आप सब ज़रूर आइए।"}
+]

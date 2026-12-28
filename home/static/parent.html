@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="{{lang}}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scam Shield</title><link rel="stylesheet" href="/static/style.css"><link rel="manifest" href="manifest.json">
+<link rel="icon" href="/static/icon-192.png"><meta name="theme-color" content="#123c37">
+<main class="parent" data-lang="{{lang}}">
+<div id="ask"><h1 id="title"></h1><p id="how"></p>
+<form action="share" method="post" enctype="multipart/form-data">
+<textarea name="text" id="text" aria-labelledby="title"></textarea>
+<input type="file" name="file" id="file" accept="image/*,application/pdf,.apk" hidden>
+<button class="go" type="button" id="photo" data-plain></button>
+<button class="go" id="send"></button></form></div>
+<div id="wait" hidden aria-live="polite"><h1 id="status"></h1><p class="big" id="advice"></p><ul id="why"></ul></div>
+</main><script src="/static/parent.js"></script></html>
