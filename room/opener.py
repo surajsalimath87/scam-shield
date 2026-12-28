@@ -22,7 +22,7 @@ MAX_BYTES = 15 * 1024 * 1024
 MAX_TEXT = 12_000
 MAX_MANIFEST = 4 * 1024 * 1024
 MAX_PAGES = 5
-OCR_LANGS = os.environ.get("OCR_LANGS", "eng+hin+tel")
+OCR_LANGS = os.environ.get("OCR_LANGS", "eng+hin+kan+tel")
 
 URL = re.compile(r"(?:https?://|upi://|www\.)[^\s<>\"'\u0964]+", re.I)
 BARE = re.compile(

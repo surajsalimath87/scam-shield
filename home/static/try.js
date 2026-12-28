@@ -1,7 +1,7 @@
 const $ = id => document.getElementById(id);
 const VERDICT = {danger: 'Looks like a scam', doubt: 'Not sure. Ask family first', nothing_found: 'No warning sign found (which is not the same as safe)'};
-const YESNO = {en: ['Yes', 'No'], hi: ['हाँ', 'नहीं'], te: ['అవును', 'కాదు']};
-const VOICE = {en: 'en-IN', hi: 'hi-IN', te: 'te-IN'};
+const YESNO = {en: ['Yes', 'No'], hi: ['हाँ', 'नहीं'], kn: ['ಹೌದು', 'ಇಲ್ಲ'], te: ['అవును', 'కాదు']};
+const VOICE = {en: 'en-IN', hi: 'hi-IN', kn: 'kn-IN', te: 'te-IN'};
 let lang = 'en', run = 0, current = null;
 
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {

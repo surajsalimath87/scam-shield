@@ -1,6 +1,6 @@
 # Scam Shield
 
-**A parent shares a doubtful message. Their phone rings, and a calm voice explains it in Hindi, Telugu or English.**
+**A parent shares a doubtful message. Their phone rings, and a calm voice explains it in Kannada, Hindi, Telugu or English.**
 
 Scammers in India send "wedding cards" that are really spying apps, traffic fines with false links, and "scan to
 receive your refund" codes that take money. The parents who receive them often don't want to bother their children, and
@@ -49,7 +49,7 @@ can miss things". The AI can add a warning sign, with a word-for-word quote that
 
 ## Try it on your own machine
 
-Python 3.11+, with `poppler-utils tesseract-ocr tesseract-ocr-hin tesseract-ocr-tel zbar-tools` installed. No Python packages.
+Python 3.11+, with `poppler-utils tesseract-ocr tesseract-ocr-hin tesseract-ocr-kan tesseract-ocr-tel zbar-tools` installed. No Python packages.
 
 ```bash
 python3 -m home.app 8080                       # http://localhost:8080
@@ -75,7 +75,7 @@ answered. Every name, number and message in `samples/` is made up, and the sampl
 
 ## Limits
 
-- It can miss a scam. The rules know common Indian scams in English, Hindi and Telugu, not every trick.
+- It can miss a scam. The rules know common Indian scams in English, Hindi, Kannada and Telugu, not every trick.
 - It never opens a link. It judges the address, so an unknown address on an ordinary domain can pass as "no sign found".
 - Handwriting and blurred photos may not be readable. Then it says so and asks the parent to wait for the family.
 - Voice notes and videos are not supported.

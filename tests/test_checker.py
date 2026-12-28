@@ -52,6 +52,11 @@ class Files(unittest.TestCase):
         facts, signs, verdict = self.sign("account-te.png")
         self.assertEqual(verdict, rules.DANGER, facts["text"])
 
+    def test_kannada_photo(self):
+        facts, signs, verdict = self.sign("sim-kn.png")
+        self.assertIn("asks_secret", signs, facts["text"])
+        self.assertEqual(verdict, rules.DANGER)
+
     def test_pdf_shows_one_link_and_opens_another(self):
         facts, signs, verdict = self.sign("traffic-challan.pdf")
         self.assertTrue(facts["hidden_links"])

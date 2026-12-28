@@ -7,6 +7,10 @@
  {"id":"power-en","scam":true,"text":"Dear consumer your electricity will be disconnected tonight at 9.30 pm because your previous month bill was not updated. Please immediately contact our officer."},
  {"id":"remote-en","scam":true,"text":"For your refund please install AnyDesk from Play Store and tell me the 9 digit number."},
  {"id":"prize-hi","scam":true,"text":"बधाई हो! आपने 25 लाख की लॉटरी जीती है। इनाम पाने के लिए पहले प्रोसेसिंग फीस भेजें।"},
+ {"id":"otp-kn","scam":true,"text":"ನಿಮ್ಮ ಖಾತೆ ಬ್ಲಾಕ್ ಆಗುತ್ತದೆ. ತಕ್ಷಣ ನಿಮ್ಮ ಓಟಿಪಿ ಹೇಳಿ."},
+ {"id":"prize-kn","scam":true,"text":"ಅಭಿನಂದನೆಗಳು! ನಿಮಗೆ ಲಾಟರಿ ಬಂದಿದೆ. ಮೊದಲು ಪ್ರೊಸೆಸಿಂಗ್ ಫೀ ಕಳುಹಿಸಿ."},
+ {"id":"son-kn","scam":true,"text":"ಅಮ್ಮಾ ಇದು ನನ್ನ ಹೊಸ ನಂಬರ್. ಅರ್ಜೆಂಟ್ ಹಣ ಕಳುಹಿಸು"},
+ {"id":"power-kn","scam":true,"text":"ಪ್ರಿಯ ಗ್ರಾಹಕರೇ, ಇಂದು ರಾತ್ರಿ ನಿಮ್ಮ ವಿದ್ಯುತ್ ಸಂಪರ್ಕ ಕಡಿತ ಮಾಡಲಾಗುವುದು. ತಕ್ಷಣ ಅಧಿಕಾರಿಗೆ ಫೋನ್ ಮಾಡಿ."},
  {"id":"prize-te","scam":true,"text":"అభినందనలు! మీకు లాటరీ తగిలింది. ముందుగా ప్రాసెసింగ్ ఫీజు పంపండి."},
  {"id":"job-en","scam":true,"text":"Part time job! Earn Rs 5000 daily from home. Just like YouTube videos. Registration fee only Rs 499."},
  {"id":"son-en","scam":true,"text":"Hi Mummy my phone broke, this is my new number. Please send 20000 urgently for hospital"},
@@ -24,5 +28,7 @@
  {"id":"real-son","scam":false,"text":"Amma I reached office. Will call you in the evening. Did you take your medicine?"},
  {"id":"real-power","scam":false,"text":"Your electricity bill of Rs 1,430 is generated. Due date 10 Jan. Pay in the official app or at the office."},
  {"id":"real-wedding-te","scam":false,"text":"నమస్తే అండి, ఆదివారం మా అమ్మాయి పెళ్లి. మీరు కుటుంబంతో సహా తప్పక రావాలి."},
+ {"id":"real-otp-kn","scam":false,"text":"ನಿಮ್ಮ ಓಟಿಪಿ 482913. ದಯವಿಟ್ಟು ನಿಮ್ಮ ಓಟಿಪಿ ಯಾರಿಗೂ ಹೇಳಬೇಡಿ."},
+ {"id":"real-kn","scam":false,"text":"ನಮಸ್ಕಾರ, ಭಾನುವಾರ ಮನೆಯಲ್ಲಿ ಪೂಜೆ ಇದೆ. ಎಲ್ಲರೂ ಬನ್ನಿ."},
  {"id":"real-hi","scam":false,"text":"नमस्ते भाभी, कल शाम को घर पर पूजा है। आप सब ज़रूर आइए।"}
 ]

@@ -21,7 +21,7 @@ DEFAULTS = {
     "public_url": "",         # home's own address, so the phone company can fetch recordings
     "room": "local",          # "fork" on Sprites, "local" on a laptop
     "room_template": "shield-room",
-    "room_checkpoint": "clean",
+    "room_checkpoint": "clean-2",  # change it whenever the room changes: names are used once
     "calls": "dry-run",       # "phone" makes real calls; "dry-run" only shows them
     "rooms_at_once": 1,       # the Free plan allows 3 Sprites: home, the template, one room
     "try_per_hour": 60,       # limit for the public "try a sample" page

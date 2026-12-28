@@ -33,39 +33,50 @@ SPY_PERMISSIONS = {"READ_SMS", "RECEIVE_SMS", "SEND_SMS", "BIND_ACCESSIBILITY_SE
 # (sign, weight, pattern). Text is lower-cased first.
 WORDS = [
     ("fake_arrest", 3, r"digital(?:ly)? arrest|video call.{0,60}(?:police|cbi|court|judge)|"
-                       r"डिजिटल अरेस्ट|డిజిటల్ అరెస్ట్"),
+                       r"डिजिटल अरेस्ट|డిజిటల్ అరెస్ట్|"
+                r"ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್"),
     ("police_threat", 2, r"arrest warrant|(?:legal|police|court) action|fir (?:has been|is|will be)|"
                          r"\b(?:cbi|narcotics|customs|enforcement directorate)\b.{0,80}"
                          r"(?:case|parcel|parsal|illegal|drugs|arrest)|money laundering|"
-                         r"गिरफ्तार|गिरफ़्तार|कानूनी कार्रवाई|అరెస్ట్|చట్టపరమైన చర్య"),
+                         r"गिरफ्तार|गिरफ़्तार|कानूनी कार्रवाई|అరెస్ట్|చట్టపరమైన చర్య|"
+                r"ಅರೆಸ್ಟ್ ಮಾಡ|ಬಂಧಿಸ|ಕಾನೂನು ಕ್ರಮ"),
     ("keep_secret", 2, r"do(?:n't| not) (?:tell|inform) (?:anyone|anybody|your family|family)|"
-                       r"किसी को (?:मत|न|ना|नहीं) बता|ఎవరికీ చెప్ప(?:కండి|వద్దు|కు)"),
+                       r"किसी को (?:मत|न|ना|नहीं) बता|ఎవరికీ చెప్ప(?:కండి|వద్దు|కు)|"
+                r"ಯಾರಿಗೂ ಹೇಳಬೇಡಿ"),
     ("remote_app", 3, r"\b(?:anydesk|any desk|teamviewer|quick ?support|rustdesk|airdroid)\b"),
     ("account_threat", 1, r"\bkyc\b|(?:account|card|sim|number|yono).{0,40}(?:block|suspend|deactivat|expir|freez)|"
                           r"(?:खाता|अकाउंट|सिम|कार्ड).{0,30}(?:बंद|ब्लॉक)|केवाईसी|"
-                          r"(?:ఖాతా|అకౌంట్|సిమ్|కార్డ్).{0,30}(?:బ్లాక్|నిలిపి|మూసి)|కేవైసీ"),
+                          r"(?:ఖాతా|అకౌంట్|సిమ్|కార్డ్).{0,30}(?:బ్లాక్|నిలిపి|మూసి)|కేవైసీ|"
+                r"(?:ಖಾತೆ|ಅಕೌಂಟ್|ಸಿಮ್|ಕಾರ್ಡ್).{0,30}(?:ಬ್ಲಾಕ್|ಬಂದ್|ಸ್ಥಗಿತ)|ಕೆವೈಸಿ"),
     ("power_cut", 2, r"(?:electricity|power|bijli).{0,60}(?:disconnect|cut)|बिजली.{0,40}(?:काट|कट)|"
-                     r"(?:విద్యుత్|కరెంట్|కరెంటు).{0,40}(?:కట్|నిలిపి|తొలగి)"),
+                     r"(?:విద్యుత్|కరెంట్|కరెంటు).{0,40}(?:కట్|నిలిపి|తొలగి)|"
+                r"(?:ವಿದ್ಯುತ್|ಕರೆಂಟ್).{0,40}(?:ಕಟ್|ಕಡಿತ|ನಿಲ್ಲಿಸ)"),
     ("prize", 2, r"\blottery\b|lucky (?:draw|winner)|you(?: have|'ve)? won\b|\bkbc\b|"
-                 r"लॉटरी|इनाम|जीत लिया|లాటరీ|బహుమతి గెలు"),
+                 r"लॉटरी|इनाम|जीत लिया|లాటరీ|బహుమతి గెలు|"
+                r"ಲಾಟರಿ|ಬಹುಮಾನ ಗೆದ್ದ"),
     ("fee_first", 2, r"(?:processing|registration|delivery|customs|clearance|activation|refundable) "
-                     r"(?:fee|charge|deposit)|(?:प्रोसेसिंग|रजिस्ट्रेशन) (?:फीस|शुल्क)|ప్రాసెసింగ్ ఫీజు"),
+                     r"(?:fee|charge|deposit)|(?:प्रोसेसिंग|रजिस्ट्रेशन) (?:फीस|शुल्क)|ప్రాసెసింగ్ ఫీజు|"
+                r"(?:ಪ್ರೊಸೆಸಿಂಗ್|ನೋಂದಣಿ) (?:ಫೀ|ಶುಲ್ಕ)"),
     ("easy_job", 2, r"(?:earn|kama[oe]|salary).{0,50}(?:daily|per day|a day|from home|roz)|"
                     r"part.?time job|like youtube videos|"
-                    r"घर बैठे.{0,40}कमा|ఇంటి నుండి.{0,40}సంపాది"),
+                    r"घर बैठे.{0,40}कमा|ఇంటి నుండి.{0,40}సంపాది|"
+                r"ಮನೆಯಿಂದಲೇ.{0,40}(?:ಗಳಿಸ|ಸಂಪಾದ)"),
     ("family_stranger", 2, r"(?:this is|it'?s) my new number|new number.{0,60}(?:urgent|money|send)|"
-                           r"नया नंबर.{0,80}(?:पैसे|भेज)|కొత్త నంబర్.{0,80}(?:డబ్బు|పంప)"),
+                           r"नया नंबर.{0,80}(?:पैसे|भेज)|కొత్త నంబర్.{0,80}(?:డబ్బు|పంప)|"
+                r"ಹೊಸ ನಂಬರ್.{0,80}(?:ಹಣ|ದುಡ್ಡು|ಕಳುಹಿಸ)"),
     ("rush", 1, r"\btonight\b|\bimmediately\b|\burgent(?:ly)?\b|within \d+ ?(?:hour|hr|minute|min)|last (?:warning|chance)|"
-                r"तुरंत|आज रात|जल्दी|వెంటనే|ఈ రాత్రి|అర్జెంట్"),
+                r"तुरंत|आज रात|जल्दी|వెంటనే|ఈ రాత్రి|అర్జెంట్|"
+                r"ತಕ್ಷಣ|ಇಂದು ರಾತ್ರಿ|ಕೂಡಲೇ|ಅರ್ಜೆಂಟ್"),
 ]
 ASK_SECRET = re.compile(
     r"(?:share|send|tell|give|forward|enter|provide|confirm|bata|bhej).{0,40}\b(?:otp|cvv|upi pin|atm pin|pin|password)\b|"
     r"\b(?:otp|cvv|pin)\b.{0,20}(?:batao|bataiye|bhejo|bhejiye|share karo)|"
     r"(?:ओटीपी|otp|पिन).{0,30}(?:बताएं|बताइए|बताओ|भेजें|भेजिए|शेयर करें)|"
-    r"(?:ఓటీపీ|otp|పిన్).{0,30}(?:చెప్పండి|పంపండి|షేర్ చేయండి)")
-SECRET = re.compile(r"\b(?:otp|pin|cvv|password)\b|ओटीपी|पिन|పిన్|ఓటీపీ")
+    r"(?:ఓటీపీ|otp|పిన్).{0,30}(?:చెప్పండి|పంపండి|షేర్ చేయండి)|"
+    r"(?:ಓಟಿಪಿ|ಒಟಿಪಿ|otp|ಪಿನ್).{0,30}(?:ಹೇಳಿ|ಕಳುಹಿಸಿ|ಕೊಡಿ|ಶೇರ್ ಮಾಡಿ)")
+SECRET = re.compile(r"\b(?:otp|pin|cvv|password)\b|ओटीपी|पिन|పిన్|ఓటీపీ|ಪಿನ್|ಓಟಿಪಿ|ಒಟಿಪಿ")
 NEGATED = re.compile(r" न |\b(?:never|not|don't|dont|no one|nobody|avoid|mat|na)\b|न करें|ना करें|नहीं|कभी|मत |"
-                     r"వద్దు|కండి|చేయకండి|ఎప్పుడూ")
+                     r"వద్దు|కండి|చేయకండి|ఎప్పుడూ|ಬೇಡಿ|ಬಾರದು|ಎಂದಿಗೂ|ಯಾರಿಗೂ")
 NAMES = set(BRANDS) | {d.split(".")[0] for owned in BRANDS.values() for d in owned}
 APK_LINK = re.compile(r"\.apk(?:$|[?#])", re.I)
 
@@ -161,7 +172,7 @@ def find_signs(facts):
     for code in facts["qr"]:
         if code.lower().startswith("upi:"):
             payee = parse_qs(urlsplit(code).query).get("pa", ["?"])[0]
-            receive = re.search(r"receive|refund|cashback|credit|prize|won|पाने|प्राप्त|इनाम|రీఫండ్|బహుమతి|పొంద", flat)
+            receive = re.search(r"receive|refund|cashback|credit|prize|won|पाने|प्राप्त|इनाम|రీఫండ్|బహుమతి|పొంద|ಬಹುಮಾನ|ರೀಫಂಡ್|ಪಡೆಯ", flat)
             add("qr_takes_money" if receive else "pay_request", 3 if receive else 2, "UPI: " + payee)
         else:
             for sign, weight in check_link(code):

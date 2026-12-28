@@ -29,14 +29,18 @@ grant() { # id service source target why
 }
 
 room() {
+  local checkpoint; checkpoint=$(sed -n 's/.*"room_checkpoint": "\([^"]*\)".*/\1/p' home/config.py)
   make_sprite shield-room
-  run shield-room 'sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 poppler-utils tesseract-ocr tesseract-ocr-hin tesseract-ocr-tel zbar-tools >/dev/null && sudo mkdir -p /opt/room'
+  # Open the network while the empty template is being built. Rooms made meanwhile
+  # would not be sealed, so do not update the room while people are using it.
+  api DELETE /sprites/shield-room/policy/network >/dev/null 2>&1 || true
+  run shield-room 'sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 poppler-utils tesseract-ocr tesseract-ocr-hin tesseract-ocr-kan tesseract-ocr-tel zbar-tools >/dev/null && sudo mkdir -p /opt/room'
   put shield-room room/opener.py /opt/room/opener.py
   json PUT /sprites/shield-room/services/open '{"endpoint":{"port":8080,"protocol":"http"},"process":{"argv":["python3","/opt/room/opener.py","8080"]}}'
   # Seal it, then save the clean copy that every message gets a fork of.
   json POST /sprites/shield-room/policy/network '{"rules":[{"domain":"*","action":"deny"}]}'
   run shield-room 'if curl -sS -m 5 https://example.com >/dev/null 2>&1; then echo NOT SEALED; exit 1; else echo sealed; fi'
-  json POST /sprites/shield-room/checkpoint '{"id":"clean","comment":"sealed and empty"}'
+  json POST /sprites/shield-room/checkpoint "{\"id\":\"$checkpoint\",\"comment\":\"sealed and empty\"}"
 }
 
 home() {

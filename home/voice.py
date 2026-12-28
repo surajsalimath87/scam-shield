@@ -17,8 +17,9 @@ from . import config, rules, words
 
 FOLDER = Path(os.environ.get("SHIELD_VOICES", Path.home() / ".scam-shield-voices"))
 STYLE = "warm, calm and unhurried, speaking respectfully to an elderly parent on the phone"
-DEMO = {"parent": {"en": "Lakshmi", "hi": "लक्ष्मी जी", "te": "లక్ష్మి గారు"},
-        "family": {"en": "Ravi", "hi": "रवि", "te": "రవి"}}
+DEMO = {"parent": {"en": "Lakshmi", "hi": "लक्ष्मी जी", "te": "లక్ష్మి గారు",
+                   "kn": "ಲಕ್ಷ್ಮಿ"},
+        "family": {"en": "Ravi", "hi": "रवि", "te": "రవి", "kn": "ರವಿ"}}
 
 
 def name_in(name, lang):

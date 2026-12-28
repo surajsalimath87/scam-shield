@@ -24,7 +24,7 @@ KEEP_CASES = 200
 TRY = {  # the public samples: file or text, and what the page calls them
     "wedding": ("Wedding_Invitation.apk", None), "refund": ("refund-qr.png", None),
     "challan": ("traffic-challan.pdf", None), "power": ("electricity-hi.png", None),
-    "bank": ("account-te.png", None), "notice": ("society-notice.pdf", None),
+    "bank": ("account-te.png", None), "sim": ("sim-kn.png", None), "notice": ("society-notice.pdf", None),
     "arrest": (None, "This is Inspector Sharma, CBI. A parcel in your name has drugs. You are under "
                      "digital arrest. Stay on video call and do not tell anyone."),
 }

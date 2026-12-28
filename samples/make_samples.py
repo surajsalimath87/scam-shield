@@ -18,7 +18,7 @@ FONTS = "/usr/share/fonts/truetype/noto/NotoSans%s-Regular.ttf"
 
 
 def font(script, size):
-    name = {"en": "", "hi": "Devanagari", "te": "Telugu"}[script]
+    name = {"en": "", "hi": "Devanagari", "te": "Telugu", "kn": "Kannada"}[script]
     return ImageFont.truetype(FONTS % name, size)
 
 
@@ -102,6 +102,8 @@ if __name__ == "__main__":
             "तुरंत अधिकारी को फोन करें।"], "hi")
     bubble(HERE / "account-te.png",
            ["ప్రియమైన కస్టమర్, మీ బ్యాంక్ ఖాతా", "ఈ రాత్రి బ్లాక్ అవుతుంది.", "వెంటనే ఓటీపీ చెప్పండి."], "te")
+    bubble(HERE / "sim-kn.png",
+           ["ಪ್ರಿಯ ಗ್ರಾಹಕರೇ, ನಿಮ್ಮ ಸಿಮ್ ಕಾರ್ಡ್", "ಇಂದು ರಾತ್ರಿ ಬ್ಲಾಕ್ ಆಗುತ್ತದೆ.", "ತಕ್ಷಣ ನಿಮ್ಮ ಓಟಿಪಿ ಹೇಳಿ."], "kn")
     pdf(HERE / "traffic-challan.pdf",
         ["TRAFFIC E-CHALLAN NOTICE", "", "Vehicle: XX 00 AB 0000", "Amount due: Rs 1,000", "",
          "Pay immediately to avoid court action.", "", "", "View challan at parivahan.gov.in"],

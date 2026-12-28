@@ -30,6 +30,12 @@ def phone(settings, number, script, on_result):
     """A real call, through the small program in phone/ on this same Sprite."""
     ready = voice.recorded([*script["lines"], script["question"] or "", *script["answers"].values()], script["lang"])
 
+    if script["lang"] in ("kn", "te"):
+        # The phone company has no voice of its own for these two.
+        missing = [t for t in [*script["lines"], script["question"], *script["answers"].values()] if t and t not in ready]
+        if missing:
+            raise RuntimeError("%d sentences are not recorded yet: run python3 -m home.voice" % len(missing))
+
     def line(text):
         return {"audio": settings["public_url"].rstrip("/") + ready[text]} if text in ready else text
 
@@ -37,7 +43,7 @@ def phone(settings, number, script, on_result):
     if script["question"]:
         steps.update(ask=line(script["question"]), yes=line(script["answers"]["yes"]),
                      no=line(script["answers"]["no"]), giveUp=line(script["answers"]["none"]))
-    body = json.dumps({"to": number, "language": script["lang"] + "-IN", "steps": steps}).encode()
+    body = json.dumps({"to": number, "language": "hi-IN" if script["lang"] == "hi" else "en-IN", "steps": steps}).encode()
 
     def wait():
         try:
