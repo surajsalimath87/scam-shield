@@ -45,14 +45,21 @@ room() {
 
 home() {
   make_sprite shield-home
-  # "contest-gemini" is the label our Gemini connector asks for. Never give it to a room.
-  json PUT /sprites/shield-home '{"labels":["shield-home","contest-gemini"]}'
+  # The labels our Gemini and Plivo connectors ask for. Never give them to a room.
+  json PUT /sprites/shield-home '{"labels":["shield-home","contest-gemini","contest-plivo"]}'
   tar --exclude='__pycache__' -czf /tmp/shield.tgz home phone samples
   put shield-home /tmp/shield.tgz /tmp/shield.tgz
   run shield-home 'mkdir -p ~/scam-shield && tar -xzf /tmp/shield.tgz -C ~/scam-shield && { [ -f ~/.scam-shield.json ] || echo "{\"room\": \"fork\"}" > ~/.scam-shield.json; }'
   json PUT /sprites/shield-home/services/http '{"endpoint":{"port":8080,"protocol":"http"},"process":{"argv":["/bin/sh","-lc","cd ~/scam-shield && exec python3 -m home.app 8080"]}}'
   json PUT /sprites/shield-home '{"url_settings":{"auth":"public"}}'
   json POST /sprites/shield-home/services/http/restart '{}'
+  # The calls, only when the settings ask for them. This service is public because
+  # the phone company reports to it; it answers on secret addresses only.
+  if run shield-home 'grep -q "\"calls\": *\"phone\"" ~/.scam-shield.json'; then
+    json PUT /sprites/shield-home/services/phone '{"endpoint":{"port":8081,"protocol":"http"},"process":{"argv":["/bin/sh","-lc","set -a; . ~/.scam-shield-phone.env; cd ~/scam-shield/phone && exec node server.js"]}}'
+    json PUT /sprites/shield-home '{"url_settings":{"auth":"public","services":{"phone":{"auth":"public"}}}}'
+    json POST /sprites/shield-home/services/phone/restart '{}'
+  fi
   # Everything home may do to a room. It holds no Fly.io token.
   grant home-opens-door open shield-home shield-room "Hand a message to a room and read the facts"
   grant home-forks-room sprite.fork shield-home shield-room "Make a room for one message"

@@ -41,7 +41,7 @@ def phone(settings, number, script, on_result):
 
     steps = {"say": [line(t) for t in script["lines"]]}
     if script["question"]:
-        steps.update(ask=line(script["question"]), yes=line(script["answers"]["yes"]),
+        steps.update(keysOnly=True, ask=line(script["question"]), yes=line(script["answers"]["yes"]),
                      no=line(script["answers"]["no"]), giveUp=line(script["answers"]["none"]))
     body = json.dumps({"to": number, "language": "hi-IN" if script["lang"] == "hi" else "en-IN", "steps": steps}).encode()
 

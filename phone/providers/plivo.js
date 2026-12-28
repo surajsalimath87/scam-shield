@@ -48,12 +48,14 @@ export function plivo({ gateway, from, fetchImpl = fetch }) {
       };
     },
 
-    render({ lines, ask, hangup }, { language, answerUrl, silentUrl }) {
-      const spoken = lines.map((item) => line(item, language)).join('');
+    render({ lines, ask, hangup }, { language, answerUrl, silentUrl, hints = [], keysOnly }) {
+      // With keys only, listen from the question on, so a long opening cannot use up the waiting time.
+      const early = ask && keysOnly ? lines.slice(0, -1) : [];
+      const opening = early.map((item) => line(item, language)).join('');
+      const spoken = lines.slice(early.length).map((item) => line(item, language)).join('');
       const body = ask
-        ? `<GetInput action="${escapeXml(answerUrl)}" method="POST" inputType="${ask.pin ? 'dtmf' : 'dtmf speech'}" ` +
-          `numDigits="${ask.pin || 1}" language="${language}" executionTimeout="20" speechEndTimeout="2"` +
-          `${ask.pin ? ' log="false"' : ''}>${spoken}</GetInput>` +
+        ? `${opening}<GetInput${hints.length ? ` hints="${escapeXml(hints.join(','))}"` : ''} action="${escapeXml(answerUrl)}" method="POST" inputType="${keysOnly ? 'dtmf' : 'dtmf speech'}" ` +
+          `numDigits="1" language="${language}" executionTimeout="20" speechEndTimeout="2">${spoken}</GetInput>` +
           `<Redirect method="POST">${escapeXml(silentUrl)}</Redirect>`
         : spoken;
       return {

@@ -4,7 +4,8 @@
 //   const phone = createPhone({ provider, publicUrl, allowedNumbers });
 //   phone.startCall({
 //     to: '+91...', language: 'hi-IN',
-//     steps: { say: [...], ask: '...', yes: [...], no: [...], unclear: '...' },
+//     steps: { say: [...], ask: '...', yes: [...], no: [...], unclear: '...', hints: ['words to listen for'],
+//              keysOnly: true },   // listen for keys 1 and 2 only, not for speech
 //     onResult: ({ answered, answer, seconds }) => {}
 //   });
 //
@@ -42,6 +43,7 @@ export function createPhone({
       reason: patch.reason || ''
     };
     log('call ended', result);
+    call.decide({ answer: call.answer, answered: call.answered, reason: result.reason });
     call.resolve(result);
     call.onResult?.(result);
   }
@@ -52,9 +54,11 @@ export function createPhone({
     // company, which was told the address, can report an answer.
     const secret = randomBytes(24).toString('hex');
     let resolve;
-    const done = new Promise((r) => (resolve = r));
+    let decide;
+    const done = new Promise((r) => (resolve = r)); // the call is over
+    const decided = new Promise((r) => (decide = r)); // the answer is known, often seconds earlier
     const call = {
-      secret, language, steps, onReply, onResult, onAnswered, resolve,
+      secret, language, steps, onReply, onResult, onAnswered, resolve, decide,
       answered: false, answer: 'none', turns: 0, silent: 0, finished: false
     };
     calls.set(secret, call);
@@ -68,7 +72,7 @@ export function createPhone({
       .then(({ id }) => { call.id = id; log('dialled', { id }); })
       .catch((error) => { log('dial failed', { message: error.message }); finish(call, { reason: 'dial_failed' }); });
 
-    return { done, cancel: () => finish(call, { reason: 'cancelled' }) };
+    return { done, decided, cancel: () => finish(call, { reason: 'cancelled' }) };
   }
 
   async function reply(call, event) {
@@ -85,7 +89,7 @@ export function createPhone({
     const base = `${publicUrl.replace(/\/$/, '')}/phone/${call.secret}`;
     return provider.render(
       { lines: list(say), ask, hangup: !ask },
-      { language: call.language, answerUrl: `${base}/reply`, silentUrl: `${base}/silent` }
+      { language: call.language, hints: call.steps.hints, keysOnly: call.steps.keysOnly, answerUrl: `${base}/reply`, silentUrl: `${base}/silent` }
     );
   }
 
@@ -122,7 +126,10 @@ export function createPhone({
       next = { say: call.steps.giveUp };
     } else {
       next = await reply(call, event);
-      if (next.answer && call.answer === 'none' && !call.finished) call.answer = next.answer;
+      if (next.answer && call.answer === 'none' && !call.finished) {
+        call.answer = next.answer;
+        call.decide({ answer: call.answer, answered: true, reason: '' });
+      }
     }
     const { type, body } = render(call, next);
     res.writeHead(200, { 'content-type': type }).end(body);
