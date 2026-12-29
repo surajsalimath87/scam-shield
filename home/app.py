@@ -71,9 +71,13 @@ def new_case(parent, lang, data, name, note):
     return case
 
 
+def step(case, kind, text):
+    case["steps"].append({"kind": kind, "text": text, "t": round(time.time() - case["at"], 1)})
+
+
 def work(case, parent, data, name, note):
     def tell(kind, text):
-        case["steps"].append({"kind": kind, "text": text, "t": round(time.time() - case["at"], 1)})
+        step(case, kind, text)
 
     if settings["room"] == "fork":
         stay_awake()
@@ -113,8 +117,9 @@ def names(case, lang):
 
 def ring(case, who, number, script, on_result):
     try:
-        calls.place(settings, number, script, on_result)
+        step(case, "call", "Calling " + names(case, "en")[who])
         case["call"] = "calling " + who
+        calls.place(settings, number, script, on_result)
     except Exception as problem:
         print("call for case %s: %r" % (case["id"], problem), file=sys.stderr)
         case["call"] = "could not call " + who
@@ -123,7 +128,13 @@ def ring(case, who, number, script, on_result):
 def ring_parent(case, parent):
     def finished(result):
         case["call"] = "answered" if result.get("answered") else "not answered"
-        answered(case, result.get("answer") or "none")
+        answer, name = result.get("answer") or "none", names(case, "en")["parent"]
+        if result.get("answered") and not case["script"]["question"]:
+            return step(case, "call", name + " heard the call")
+        step(case, "call", {"yes": name + " pressed 1: already opened it, paid or shared a code",
+                            "no": name + " pressed 2: has not opened it"}.get(answer) or (
+            name + (" gave no answer" if result.get("answered") else " did not pick up")))
+        answered(case, answer)
 
     ring(case, "parent", parent["phone"], case["script"], finished)
 
@@ -139,7 +150,8 @@ def answered(case, answer):
     if answer == "yes":
         case["family_script"] = words.family_call(lang, names(case, lang))
         if parent:
-            ring(case, "family", parent["family"]["phone"], case["family_script"], lambda result: None)
+            ring(case, "family", parent["family"]["phone"], case["family_script"], lambda result: step(
+                case, "call", names(case, "en")["family"] + (" has been told" if result.get("answered") else " did not pick up")))
     if parent:
         with lock:
             save()
@@ -229,7 +241,7 @@ class Site(BaseHTTPRequestHandler):
                 secrets.compare_digest(m[1].encode(), settings["family_key"].encode()):
             if m[2]:
                 mine = sorted((c for c in cases.values() if c["parent"]), key=lambda c: -c["at"])[:50]
-                return self.send(200, [{**{k: c.get(k) for k in ("id", "at", "verdict", "reasons", "answer", "call")},
+                return self.send(200, [{**{k: c.get(k) for k in ("id", "at", "verdict", "reasons", "answer", "call", "steps")},
                                         "parent": names(c, "en")["parent"]} for c in mine])
             return self.page("family.html")
         self.missing()

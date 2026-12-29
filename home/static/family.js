@@ -9,8 +9,13 @@ async function load() {
     p.textContent = c.parent + ', ' + new Date(c.at * 1000).toLocaleString() + '. ' + (c.answer ? c.parent + ' ' + ANSWER[c.answer] : (c.call ? 'Call: ' + c.call + '.' : ''));
     if (c.answer === 'yes') p.className = 'danger';
     for (const r of (c.reasons || {en: []}).en) { const li = document.createElement('li'); li.textContent = r; u.append(li); }
-    a.append(h, p, u); list.append(a);
+    const steps = document.createElement('ol'); steps.className = 'steps';
+    for (const s of c.steps) {
+      const li = document.createElement('li'), t = document.createElement('time'), d = document.createElement('span');
+      t.textContent = s.t.toFixed(1) + ' s'; d.textContent = s.text; d.className = s.kind; li.append(t, d); steps.append(li);
+    }
+    a.append(h, p, u, steps); list.append(a);
   }
-  setTimeout(load, 5000);
+  setTimeout(load, 1000);
 }
 load();

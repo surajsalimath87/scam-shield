@@ -47,6 +47,7 @@ section{margin:28px 0 36px}
 .list{border-top:1px solid var(--line)}
 .list article{padding:18px 0;border-bottom:1px solid var(--line)}
 .list ul{margin:6px 0 0;padding-left:22px}
+.list .steps{margin-top:14px}
 @media(max-width:860px){.cols{grid-template-columns:1fr}.phone{position:static;min-height:420px;max-height:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .gap{margin-top:12px}
